@@ -245,6 +245,19 @@ class vio extends Extension
         }
 
         $content = file_get_contents($makefile);
+
+        // The runtime is built with -Os (EXTRA_CFLAGS). vio's decode, upload and
+        // image paths run 12-28 % slower that way (measured on an M5, macOS), so
+        // its own objects get -O2; the last -O on the command line wins. iOS
+        // keeps the size-optimised build.
+        if (!SPCTarget::isIOS()) {
+            $content = preg_replace('#-c\s+(\S+/ext/vio/\S+)#', '-O2 -c $1', $content, -1, $count);
+            if ($count === 0) {
+                throw new \RuntimeException('[vio] no compile rule for ext/vio found in the Makefile');
+            }
+            logger()->info("[vio] -O2 on {$count} compile rules");
+        }
+
         // The Makefile expands $(abs_srcdir) to the full path, so match
         // any path ending with the Metal source file.
         $content = preg_replace(
