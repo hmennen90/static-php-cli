@@ -65,10 +65,10 @@ jobs:
         # ausgelieferten Build auf. builtin, keine Lib-Abhaengigkeit.
         variant:
           - name: base
-            extensions: "glfw,mbstring,zip,phar,intl,ctype,filter,openssl,curl,sockets"
+            extensions: "mbstring,zip,phar,intl,ctype,filter,openssl,curl,sockets"
             steam: false
           - name: steam
-            extensions: "glfw,mbstring,zip,phar,steamworks,intl,gd,ctype,filter,openssl,curl,sockets"
+            extensions: "mbstring,zip,phar,steamworks,intl,gd,ctype,filter,openssl,curl,sockets"
             steam: true
         exclude:
           - os: { name: linux-aarch64 }
@@ -285,8 +285,8 @@ jobs:
             --notes "Pre-built micro.sfx binaries for game distribution.
 
           **PHP Version:** ${{ matrix.php }}
-          **Extensions (base):** glfw, vio, vulkan, metal (macOS), mbstring, zip, phar, intl, ctype, filter
-          **Extensions (steam):** glfw, vio, vulkan, metal (macOS), mbstring, zip, phar, steamworks, intl, gd (freetype), ctype, filter
+          **Extensions (base):** vio, vulkan, metal (macOS), mbstring, zip, phar, intl, ctype, filter
+          **Extensions (steam):** vio, vulkan, metal (macOS), mbstring, zip, phar, steamworks, intl, gd (freetype), ctype, filter
 
           Built by workflow run [#${{ github.run_number }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})" \
             release-files/*.zip
